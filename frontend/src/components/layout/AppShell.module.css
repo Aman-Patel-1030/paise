@@ -1,0 +1,174 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--header-height);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.navLink {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.navLink:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.navActive {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* The coin balance lives in the header, so it is visible on every page --
+   the brief asks for it to always be on screen. */
+.balance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-coin-soft);
+  color: var(--color-coin-text);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.balance:hover {
+  background: color-mix(in srgb, var(--color-coin-soft) 70%, var(--color-coin));
+}
+
+/* Briefly flashes when the balance changes, so an optimistic deduction is
+   noticed rather than silently swapping a number. */
+.balancePulse {
+  animation: pulse var(--duration-slow) var(--ease-out);
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.themeToggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.themeToggle:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.main {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pageTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.pageSubtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.pageHead {
+  margin-bottom: var(--space-1);
+}
+
+@media (max-width: 720px) {
+  .headerInner {
+    padding: 0 var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .main {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  /* The wordmark goes, the logo stays: the nav and the balance are what the
+     user needs at this width. */
+  .brandName {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .navLink {
+    padding: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .balance {
+    padding: 0 var(--space-2);
+  }
+}

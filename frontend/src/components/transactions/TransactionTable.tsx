@@ -164,14 +164,22 @@ const TransactionRow = memo(function TransactionRow({
               ) : null}
             </span>
             <span className={styles.merchantMeta}>{transaction.external_id}</span>
+            {/* Below 560px the status column is dropped and the badge moves
+                here instead -- at that width a separate status column is too
+                narrow to hold the label without colliding with the amount. */}
+            <span className={styles.merchantStatus}>
+              <StatusBadge status={transaction.status} />
+            </span>
           </span>
         </div>
       </td>
 
-      <td className={styles.categoryCell}>{transaction.category}</td>
-      <td className={styles.hideOnMobile}>{transaction.method}</td>
+      <td className={[styles.categoryCell, styles.cellCategory].join(" ")}>
+        {transaction.category}
+      </td>
+      <td className={styles.cellMethod}>{transaction.method}</td>
 
-      <td>
+      <td className={styles.cellStatus}>
         <StatusBadge status={transaction.status} />
       </td>
 
@@ -180,7 +188,7 @@ const TransactionRow = memo(function TransactionRow({
         {formatCurrency(Math.abs(amount))}
       </td>
 
-      <td className={styles.coinsCell}>
+      <td className={[styles.coinsCell, styles.cellCoins].join(" ")}>
         {transaction.coins_earned > 0 ? (
           <span className={styles.coins}>
             <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
@@ -211,19 +219,19 @@ function LoadingRows({ rows }: { rows: number }) {
               <Skeleton width="60%" />
             </div>
           </td>
-          <td className={styles.categoryCell}>
+          <td className={[styles.categoryCell, styles.cellCategory].join(" ")}>
             <Skeleton width="65%" />
           </td>
-          <td className={styles.hideOnMobile}>
+          <td className={styles.cellMethod}>
             <Skeleton width="70%" />
           </td>
-          <td>
+          <td className={styles.cellStatus}>
             <Skeleton width={62} height={18} radius="var(--radius-full)" />
           </td>
           <td className={styles.amountCell}>
             <Skeleton width="70%" />
           </td>
-          <td className={styles.coinsCell}>
+          <td className={[styles.coinsCell, styles.cellCoins].join(" ")}>
             <Skeleton width="45%" />
           </td>
         </tr>
@@ -312,13 +320,15 @@ export function TransactionTable({
               onSort={onSort}
             />
             <th scope="col">Merchant</th>
-            <th scope="col" className={styles.categoryCell}>
+            <th scope="col" className={styles.cellCategory}>
               Category
             </th>
-            <th scope="col" className={styles.hideOnMobile}>
+            <th scope="col" className={styles.cellMethod}>
               Method
             </th>
-            <th scope="col">Status</th>
+            <th scope="col" className={styles.cellStatus}>
+              Status
+            </th>
             <SortableHeader
               label="Amount"
               field="amount"
@@ -327,7 +337,7 @@ export function TransactionTable({
               onSort={onSort}
               align="right"
             />
-            <th scope="col" style={{ textAlign: "right" }} className={styles.coinsCell}>
+            <th scope="col" style={{ textAlign: "right" }} className={styles.cellCoins}>
               Coins
             </th>
           </tr>

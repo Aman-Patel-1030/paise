@@ -156,8 +156,13 @@
   font-weight: var(--weight-semibold);
 }
 
+/* Explicit flex column: these are spans, so without this the name and the
+   reference id run together on one line. */
 .merchantText {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  line-height: 1.3;
 }
 
 .merchantName {
@@ -300,19 +305,32 @@
 
 /* --- responsive ----------------------------------------------------------- */
 
-/* Below 900px the table drops to the columns that matter and stops scrolling
-   horizontally. Merchant absorbs category and method so nothing is lost -- the
-   full record is always one tap away in the detail dialog. */
+/* Below 900px the table drops to the four columns that matter rather than
+   scrolling sideways. Nothing is lost: the full record is one tap away in the
+   detail dialog.
+
+   The cells are hidden, not the <col> elements. `display: none` on a <col> is
+   not honoured consistently -- browsers only reliably apply width, visibility,
+   background and border to it -- so hiding columns that way leaves the cells in
+   place and squeezes the remaining ones off the edge. */
 @media (max-width: 900px) {
   .table {
     min-width: 0;
   }
 
+  .cellCategory,
+  .cellMethod,
+  .cellCoins {
+    display: none;
+  }
+
+  /* The <col> still reserves its share under table-layout:fixed even with
+     every cell in it hidden, so the widths are zeroed here too. The four
+     remaining columns then add up to 100%. */
   .colCategory,
   .colMethod,
-  .colCoins,
-  .hideOnMobile {
-    display: none;
+  .colCoins {
+    width: 0;
   }
 
   .colDate {
@@ -329,9 +347,21 @@
   }
 }
 
+/* The status badge as it appears inside the merchant cell. Hidden until the
+   status column itself is dropped, so the badge is never shown twice. */
+.merchantStatus {
+  display: none;
+  margin-top: var(--space-1);
+}
+
 /* At 360px every horizontal pixel counts: tighten padding, drop the avatar,
-   and let the date wrap to two lines instead of forcing a scrollbar. */
-@media (max-width: 480px) {
+   and let the date wrap rather than forcing a scrollbar.
+
+   The status column goes here too. A 16% column is about 52px at this width,
+   and the "SUCCESS" badge needs roughly 68px -- it was overflowing its cell and
+   colliding with the amount. Moving the badge under the merchant name keeps the
+   full label and gives the amount the room it needs. */
+@media (max-width: 560px) {
   .row td,
   .thead th {
     padding: var(--space-3) var(--space-2);
@@ -345,16 +375,25 @@
     white-space: normal;
   }
 
+  .cellStatus {
+    display: none;
+  }
+
+  .merchantStatus {
+    display: block;
+  }
+
+  .colStatus {
+    width: 0;
+  }
+
   .colDate {
-    width: 24%;
+    width: 26%;
   }
   .colMerchant {
-    width: 38%;
-  }
-  .colStatus {
-    width: 16%;
+    width: 46%;
   }
   .colAmount {
-    width: 22%;
+    width: 28%;
   }
 }

@@ -1,0 +1,17 @@
+.chartGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-4);
+}
+
+/* The donut needs its legend beside it and the trend needs width; below this
+   they stack rather than both being squeezed. */
+@media (max-width: 1040px) {
+  .chartGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartSkeleton {
+  padding: 0 var(--space-5) var(--space-5);
+}

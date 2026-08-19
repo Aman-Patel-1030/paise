@@ -1,0 +1,76 @@
+.balanceCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  padding: var(--space-5) var(--space-6);
+  /* A soft coin-tinted wash, so the balance reads as the hero of this page
+     without needing a heavy filled block. */
+  background: linear-gradient(
+    135deg,
+    var(--color-coin-soft) 0%,
+    transparent 65%
+  );
+}
+
+.balanceLabel {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+}
+
+.balanceValue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-coin-text);
+  line-height: 1.1;
+  margin-top: var(--space-1);
+}
+
+.balanceCoin {
+  flex-shrink: 0;
+}
+
+.balanceMeta {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.balanceMeta dt {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+}
+
+.balanceMeta dd {
+  margin: 2px 0 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .balanceCard {
+    padding: var(--space-4) var(--space-5);
+    gap: var(--space-4);
+  }
+
+  .balanceValue {
+    font-size: var(--text-2xl);
+  }
+
+  .balanceMeta {
+    gap: var(--space-6);
+  }
+}
