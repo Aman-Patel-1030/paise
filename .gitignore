@@ -21,3 +21,6 @@ Thumbs.db
 
 # Local artifacts
 *.log
+
+# The assignment brief is Digital Alpha confidential; not for a public repo.
+FullStack - Assignment.pdf
