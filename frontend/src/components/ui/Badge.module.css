@@ -1,0 +1,59 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A dot as well as colour: status must not be conveyed by hue alone, or the
+   table is unreadable for anyone with a colour vision deficiency. */
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.neutral {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+}
+
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+
+.danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.warning {
+  background: var(--color-coin-soft);
+  color: var(--color-coin-text);
+}
+
+.info {
+  background: var(--color-info-soft);
+  color: var(--color-info-text);
+}
+
+.accent {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.plain {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+}

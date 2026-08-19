@@ -1,0 +1,230 @@
+/* =============================================================================
+   Design tokens.
+
+   Every colour, space, radius, type step and shadow in the app resolves to a
+   variable declared here. Components never hardcode a hex or a pixel spacing
+   value, which is what keeps the light and dark themes honest: the theme block
+   at the bottom only reassigns these, so nothing can be themed "except that one
+   component that hardcoded #fff".
+
+   Two layers on purpose:
+     1. a raw palette (--indigo-500) -- what the colour is
+     2. semantic aliases (--color-accent) -- what it is for
+   Components only ever use layer 2, so a palette change is a one-line edit.
+   ============================================================================= */
+
+:root {
+  /* --- raw palette ------------------------------------------------------- */
+  --gray-0: #ffffff;
+  --gray-25: #fcfcfd;
+  --gray-50: #f8f9fb;
+  --gray-100: #f1f3f7;
+  --gray-200: #e4e7ee;
+  --gray-300: #d0d5e0;
+  --gray-400: #9aa2b5;
+  --gray-500: #6b7488;
+  --gray-600: #4c5468;
+  --gray-700: #363d4e;
+  --gray-800: #232936;
+  --gray-900: #161a24;
+  --gray-950: #0e1118;
+
+  --indigo-50: #eef1ff;
+  --indigo-100: #e0e5ff;
+  --indigo-300: #a6b1ff;
+  --indigo-400: #8b95ff;
+  --indigo-500: #5b63f0;
+  --indigo-600: #4a4fd8;
+  --indigo-700: #3b3fae;
+
+  --amber-100: #fdf0d0;
+  --amber-300: #f5cf70;
+  --amber-400: #eeb93c;
+  --amber-500: #d99e1f;
+  --amber-600: #a97a16;
+
+  --green-100: #d8f3e3;
+  --green-400: #34b477;
+  --green-500: #1f9a60;
+  --green-600: #15794b;
+
+  --red-100: #fde0e0;
+  --red-400: #ec5f5f;
+  --red-500: #d93a3a;
+  --red-600: #b32a2a;
+
+  --blue-100: #d9e9fd;
+  --blue-400: #4b93e8;
+  --blue-500: #2f77cc;
+
+  /* Categorical series for charts. Ordered so neighbouring slices stay
+     distinguishable, and chosen to hold up against both theme backgrounds. */
+  --chart-1: #5b63f0;
+  --chart-2: #21b6c9;
+  --chart-3: #eeb93c;
+  --chart-4: #e8688f;
+  --chart-5: #34b477;
+  --chart-6: #9b6ef3;
+  --chart-7: #f0864a;
+  --chart-8: #4b93e8;
+  --chart-9: #6b7488;
+  --chart-10: #c05fc0;
+  --chart-11: #7ab33f;
+
+  /* --- semantic: surfaces ------------------------------------------------ */
+  --color-bg: var(--gray-50);
+  --color-surface: var(--gray-0);
+  --color-surface-raised: var(--gray-0);
+  --color-surface-sunken: var(--gray-100);
+  --color-surface-hover: var(--gray-50);
+  --color-overlay: rgb(14 17 24 / 0.45);
+
+  /* --- semantic: text ---------------------------------------------------- */
+  --color-text: var(--gray-900);
+  --color-text-secondary: var(--gray-600);
+  --color-text-muted: var(--gray-500);
+  --color-text-inverse: var(--gray-0);
+
+  /* --- semantic: lines --------------------------------------------------- */
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+
+  /* --- semantic: intent -------------------------------------------------- */
+  --color-accent: var(--indigo-500);
+  --color-accent-hover: var(--indigo-600);
+  --color-accent-soft: var(--indigo-50);
+  --color-accent-text: var(--indigo-600);
+
+  --color-coin: var(--amber-500);
+  --color-coin-soft: var(--amber-100);
+  --color-coin-text: var(--amber-600);
+
+  --color-success: var(--green-500);
+  --color-success-soft: var(--green-100);
+  --color-success-text: var(--green-600);
+
+  --color-danger: var(--red-500);
+  --color-danger-soft: var(--red-100);
+  --color-danger-text: var(--red-600);
+
+  --color-info: var(--blue-500);
+  --color-info-soft: var(--blue-100);
+  --color-info-text: var(--blue-500);
+
+  /* --- spacing: 4px base, named by step so rhythm stays consistent ------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* --- type -------------------------------------------------------------- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Tabular figures matter for a money table: without them, digits have
+     different widths and columns of numbers visibly jitter between rows. */
+  --font-mono: var(--font-mono-stack), ui-monospace, "SF Mono", "Cascadia Mono",
+    Menlo, Consolas, monospace;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+
+  /* --- radii ------------------------------------------------------------- */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* --- elevation --------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgb(16 20 30 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(16 20 30 / 0.08), 0 1px 2px rgb(16 20 30 / 0.04);
+  --shadow-md: 0 4px 12px rgb(16 20 30 / 0.08), 0 2px 4px rgb(16 20 30 / 0.04);
+  --shadow-lg: 0 12px 32px rgb(16 20 30 / 0.12), 0 4px 8px rgb(16 20 30 / 0.06);
+
+  /* --- motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 280ms;
+
+  /* --- layout ------------------------------------------------------------ */
+  --header-height: 60px;
+  --content-max: 1400px;
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+
+  --z-sticky: 10;
+  --z-header: 50;
+  --z-modal: 100;
+  --z-toast: 200;
+}
+
+/* Dark theme. Only semantic aliases are reassigned -- the raw palette above is
+   untouched, and no component needs to know which theme is active.
+
+   Surfaces get lighter as they get closer to the user (bg < surface < raised),
+   which is what gives depth in dark mode where shadows barely register. */
+[data-theme="dark"] {
+  --color-bg: var(--gray-950);
+  --color-surface: var(--gray-900);
+  --color-surface-raised: var(--gray-800);
+  --color-surface-sunken: #12151d;
+  --color-surface-hover: #1b202b;
+  --color-overlay: rgb(0 0 0 / 0.65);
+
+  --color-text: #eef0f5;
+  --color-text-secondary: #a8b0c2;
+  --color-text-muted: #79829a;
+  --color-text-inverse: var(--gray-950);
+
+  --color-border: #262c39;
+  --color-border-strong: #363d4e;
+
+  --color-accent: var(--indigo-400);
+  --color-accent-hover: var(--indigo-300);
+  --color-accent-soft: rgb(91 99 240 / 0.16);
+  --color-accent-text: var(--indigo-300);
+
+  --color-coin: var(--amber-400);
+  --color-coin-soft: rgb(238 185 60 / 0.16);
+  --color-coin-text: var(--amber-300);
+
+  --color-success: var(--green-400);
+  --color-success-soft: rgb(52 180 119 / 0.16);
+  --color-success-text: var(--green-400);
+
+  --color-danger: var(--red-400);
+  --color-danger-soft: rgb(236 95 95 / 0.16);
+  --color-danger-text: var(--red-400);
+
+  --color-info: var(--blue-400);
+  --color-info-soft: rgb(75 147 232 / 0.16);
+  --color-info-text: var(--blue-400);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.55);
+}
