@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: paise-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-paise}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paise}
+      POSTGRES_DB: ${POSTGRES_DB:-paise}
+    ports:
+      # 5433 on the host so we don't collide with a local Postgres on 5432
+      - "5433:5432"
+    volumes:
+      - paise-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-paise} -d ${POSTGRES_DB:-paise}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  paise-pgdata:
